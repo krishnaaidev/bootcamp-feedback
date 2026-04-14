@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – Bootcamp Feedback Submissions</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f1f5f9; padding: 2rem; }
+    h1 { color: #0f172a; display: flex; align-items: center; justify-content: space-between; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #1e293b; color: white; font-weight: 600; }
+    tr:hover { background: #f8fafc; }
+    .nav-links { margin-bottom: 1.5rem; display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: #2563eb; text-decoration: none; font-weight: 500; }
+    .logout-btn { background: #ef4444; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 60px; font-weight: 600; cursor: pointer; }
+    .container { max-width: 1400px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-links">
+      <a href="/">← Back to Feedback Form</a>
+      <span style="flex:1"></span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <h1>📋 All Bootcamp Feedback Submissions</h1>
+    <div id="loading">Loading submissions...</div>
+    <div id="submissionsContainer" style="overflow-x: auto;"></div>
+  </div>
+  <script>
+    function logout() {
+      window.location.href = '/logout';
+    }
+
+    async function loadSubmissions() {
+      try {
+        const res = await fetch('/api/feedback');
+        if (res.status === 401 || res.status === 403) {
+          window.location.href = '/login.html';
+          return;
+        }
+        const submissions = await res.json();
+        
+        if (submissions.length === 0) {
+          document.getElementById('submissionsContainer').innerHTML = '<p>No submissions yet.</p>';
+          document.getElementById('loading').style.display = 'none';
+          return;
+        }
+
+        const table = document.createElement('table');
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        
+        const sample = submissions[0];
+        const columns = ['id', 'timestamp', 'fullName', 'email', 'department', 'year', 
+                        'overallRating', 'metExpectations', 'balance', 'pace', 
+                        'durationAppropriate', 'engagementLevel', 'attendAdvanced',
+                        'takeaway', 'challenges', 'suggestions', 'recommend', 'shoutouts'];
+        
+        columns.forEach(col => {
+          const th = document.createElement('th');
+          th.textContent = col.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+          headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        submissions.forEach(sub => {
+          const row = document.createElement('tr');
+          columns.forEach(col => {
+            const td = document.createElement('td');
+            let value = sub[col] || '';
+            if (col === 'timestamp') {
+              value = new Date(value).toLocaleString();
+            }
+            td.textContent = value;
+            row.appendChild(td);
+          });
+          tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+        
+        document.getElementById('submissionsContainer').innerHTML = '';
+        document.getElementById('submissionsContainer').appendChild(table);
+        document.getElementById('loading').style.display = 'none';
+      } catch (err) {
+        console.error(err);
+        document.getElementById('submissionsContainer').innerHTML = '<p>Error loading submissions.</p>';
+      }
+    }
+    loadSubmissions();
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15-Day Bootcamp Feedback</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 15‑Day Bootcamp Feedback</h1>
+      <p>Drone • Robotics • 3D Printing</p>
+      <p class="subtitle">Your insights shape future workshops — thank you for sharing!</p>
+      <p class="subtitle">Fill in the details accurately to receive your certificate.</p>
+    </header>
+
+    <form id="feedbackForm">
+      <!-- Participant Details -->
+      <fieldset>
+        <legend>👤 Participant Details</legend>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Suman Krishna">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="krishna.techx.31@gmail.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Roll No.</label>
+            <input type="tel" id="phone" name="phone" placeholder="2301275">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="department">Department / Stream</label>
+            <input type="text" id="department" name="department" placeholder="e.g., CSE">
+          </div>
+          <div class="form-group">
+            <label for="year">Semester & Section</label>
+            <input type="text" id="year" name="year" placeholder="e.g., 6B">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Prior experience in any of these technologies?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="priorExperience" value="None"> None</label>
+            <label><input type="radio" name="priorExperience" value="Beginner"> Beginner</label>
+            <label><input type="radio" name="priorExperience" value="Intermediate"> Intermediate</label>
+            <label><input type="radio" name="priorExperience" value="Advanced"> Advanced</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Overall Experience -->
+      <fieldset>
+        <legend>⭐ Overall Bootcamp Experience</legend>
+        <div class="form-group">
+          <label>1. How would you rate your overall experience?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="overallRating" value="5"> 5 - Excellent</label>
+            <label><input type="radio" name="overallRating" value="4"> 4 - Very Good</label>
+            <label><input type="radio" name="overallRating" value="3"> 3 - Good</label>
+            <label><input type="radio" name="overallRating" value="2"> 2 - Fair</label>
+            <label><input type="radio" name="overallRating" value="1"> 1 - Poor</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>2. Did the bootcamp meet your expectations?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="metExpectations" value="Yes, absolutely"> Yes, absolutely</label>
+            <label><input type="radio" name="metExpectations" value="Mostly"> Mostly</label>
+            <label><input type="radio" name="metExpectations" value="Only partially"> Only partially</label>
+            <label><input type="radio" name="metExpectations" value="Not really"> Not really</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>3. Balance between theory and hands‑on sessions?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="balance" value="Perfect balance"> Perfect balance</label>
+            <label><input type="radio" name="balance" value="Too much theory"> Too much theory</label>
+            <label><input type="radio" name="balance" value="Too much hands-on"> Too much hands‑on</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>4. How would you rate the pace of the bootcamp?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="pace" value="Too fast"> Too fast</label>
+            <label><input type="radio" name="pace" value="Just right"> Just right</label>
+            <label><input type="radio" name="pace" value="Too slow"> Too slow</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>5. Was the 15‑day duration appropriate?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="durationAppropriate" value="Yes, perfect"> Yes, perfect</label>
+            <label><input type="radio" name="durationAppropriate" value="Too short"> Too short</label>
+            <label><input type="radio" name="durationAppropriate" value="Too long"> Too long</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>6. How engaging were the hands‑on activities?</label>
+          <select name="engagementLevel" class="rating-select">
+            <option value="">Select rating</option>
+            <option value="5">5 - Very engaging</option>
+            <option value="4">4 - Engaging</option>
+            <option value="3">3 - Neutral</option>
+            <option value="2">2 - Somewhat boring</option>
+            <option value="1">1 - Very boring</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>7. Would you attend an advanced follow‑up bootcamp?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="attendAdvanced" value="Definitely"> Definitely</label>
+            <label><input type="radio" name="attendAdvanced" value="Probably"> Probably</label>
+            <label><input type="radio" name="attendAdvanced" value="Maybe"> Maybe</label>
+            <label><input type="radio" name="attendAdvanced" value="No"> No</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Final Reflections -->
+      <fieldset>
+        <legend>💬 Final Reflections</legend>
+        <div class="form-group">
+          <label>Biggest takeaway / most valuable skill learned</label>
+          <textarea name="takeaway" rows="3" placeholder="What will you remember most from these 15 days?" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>What was the most challenging part of the bootcamp?</label>
+          <textarea name="challenges" rows="3" placeholder="e.g., a specific topic, pace, or project..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Suggestions for improving future editions</label>
+          <textarea name="suggestions" rows="3" placeholder="Your ideas help us grow..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Would you recommend this bootcamp to others?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="recommend" value="Highly recommend"> Highly recommend</label>
+            <label><input type="radio" name="recommend" value="With reservations"> With reservations</label>
+            <label><input type="radio" name="recommend" value="No"> No</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Any shout‑outs or additional comments?</label>
+          <textarea name="shoutouts" rows="2" placeholder="Recognize a trainer, coordinator, or share anything else..."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">✨ Submit Feedback</button>
+        <button type="reset" class="btn-secondary">Clear Form</button>
+      </div>
+      <div id="formStatus" class="status-message"></div>
+    </form>
+
+    <div class="admin-link">
+      <a href="/admin">🔍 Admin Login (View Submissions)</a>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
